@@ -1,0 +1,23 @@
+mensaje = input("ingrese el Mensaje:")
+prohibidas = ["spam", "publicidad", "virus"]
+
+print("------Mensaje Original----")
+print(mensaje)
+print("")
+
+Mensaje_minuscula=mensaje.lower()
+Palabras_prohibidas=False
+for palabra in prohibidas:
+    if palabra in Mensaje_minuscula:
+        Palabras_prohibidas=True
+        break
+
+conteo_urgente=Mensaje_minuscula.count("urgente")
+
+requiere_atencion_urgente=conteo_urgente>=1
+
+print("-----Analizador------")
+print(f"Mensaje original:  {mensaje}")
+print(f"Palabras prohibidas Detectadas:  {'si' if Palabras_prohibidas else'no'}")
+print(f"Conteo urgente:  {conteo_urgente}")
+print(f"Requiere atencion:  {requiere_atencion_urgente}")
